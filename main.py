@@ -2,31 +2,36 @@ import pygame
 
 pygame.init()
 
+SCREEN_WIDTH = 960
+SCREEN_HEIGHT = 640
 FPS = 60
+PLAYER_SPEED = 10
 
-# 1. Fenster
-resolution = BREITE, HOHE = (1024, 768)
-screen = pygame.display.set_mode(resolution)
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+pygame.display.set_caption("Pixel Quest - RPG")
 clock = pygame.time.Clock()
 
-# Spieler anlegen
-w, h = 100, 100
-x, y = (BREITE-w)/2, (HOHE-h)/2
-player = pygame.Rect(x, y, w, h)
+player = pygame.Rect(0, 0, 48, 48)
+player.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
 
-# 2. Game loop
 running = True
-while running == True:
-
-    # 3. Event Handler
-    events = pygame.event.get()
-    for event in events:
+while running:
+    for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-    # Rendering
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_a]:
+        player.x -= PLAYER_SPEED
+    if keys[pygame.K_d]:
+        player.x += PLAYER_SPEED
+    if keys[pygame.K_w]:
+        player.y -= PLAYER_SPEED
+    if keys[pygame.K_s]:
+        player.y += PLAYER_SPEED
+
     screen.fill((0, 0, 0))
-    pygame.draw.rect(screen, (255, 150, 0), player)
+    pygame.draw.rect(screen, (255, 20, 255), player)
     pygame.display.flip()
     clock.tick(FPS)
 
