@@ -8,10 +8,10 @@ PLAYER_GROESSEY = 50
 SCREEN_WIDTH = 960
 SCREEN_HEIGHT = 640
 FPS = 60
-PLAYER_SPEED = 10
+PLAYER_SPEED = 100
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-pygame.display.set_caption("Pixel Quest - RPG")
+pygame.display.set_caption("Cubegame")
 clock = pygame.time.Clock()
 
 player = pygame.Rect(0, 0, PLAYER_GROESSEX, PLAYER_GROESSEY)
@@ -34,13 +34,13 @@ while running:
         player.y += PLAYER_SPEED
 
     if player.x < 0:
-        player.x += PLAYER_SPEED
+        player.x = 0
     if player.y < 0:
-        player.y += PLAYER_SPEED
+        player.y = 0
     if player.x > SCREEN_WIDTH - PLAYER_GROESSEX:
-        player.x -= PLAYER_SPEED
+        player.x = SCREEN_WIDTH - PLAYER_GROESSEX
     if player.y > SCREEN_HEIGHT - PLAYER_GROESSEY:
-        player.y -= PLAYER_SPEED
+        player.y = SCREEN_HEIGHT - PLAYER_GROESSEY
 
     screen.fill((0, 0, 0))
     pygame.draw.rect(screen, (255, 20, 255), player)
